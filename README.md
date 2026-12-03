@@ -36,6 +36,12 @@ npm run deploy     # manual publish to Cloudflare (CI does this on push)
   the product name when it's a "buy" button. It only runs when
   `VITE_POSTHOG_KEY` is set at build time: CI reads it from the `POSTHOG_KEY`
   repo variable; locally, put it in `.env.local` (git-ignored).
+- Admin page: `public/admin/` is Sveltia CMS (pinned + SRI) editing
+  `content/inventory.json` and `public/images/` via GitHub commits. Sign-in is
+  GitHub OAuth through the site Worker (`worker/index.js` → vendored
+  `worker/cms-auth.js`, only runs for `/oauth/*`). Client ID is in
+  `wrangler.jsonc`; the secret is the `CMS_GITHUB_CLIENT_SECRET` repo secret,
+  pushed to the Worker on every deploy.
 - Deployment: pushing to `main` runs `.github/workflows/deploy.yml` — a shared
   `test` gate, then two parallel jobs that build with the right `BASE_PATH` and
   publish to Cloudflare Workers (`mikeysihub.com`, root path) and GitHub Pages

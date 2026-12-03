@@ -26,11 +26,14 @@ export const siteText = siteTextJson;
 export const reviews: Review[] = siteTextJson.testimonials;
 
 /**
- * Images in the content files can be either a bare file name
- * (served from public/images/) or a full http(s) URL.
+ * Images in the content files can be a file name in public/images/
+ * ("photo.jpg", or "/images/photo.jpg" as the admin page saves it) or a full
+ * http(s) URL.
  */
 export const imageUrl = (image: string): string =>
-  /^https?:\/\//i.test(image) ? image : `${import.meta.env.BASE_URL}images/${image}`;
+  /^https?:\/\//i.test(image)
+    ? image
+    : `${import.meta.env.BASE_URL}images/${image.replace(/^\/?images\//, "")}`;
 
 export const whatsappLink = (message?: string): string => {
   const base = `https://wa.me/${store.whatsappNumber.replace(/\D/g, "")}`;

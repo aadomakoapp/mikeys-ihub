@@ -2,10 +2,22 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "mikeys-ihub",
   "compatibility_date": "2026-07-01",
+  // Only runs for /oauth/* — the GitHub sign-in for mikeysihub.com/admin/.
+  // Everything else is served straight from ./dist.
+  "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     // Client-side routing: unknown paths serve index.html instead of a 404.
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/oauth/*"]
+  },
+  "vars": {
+    // Public ID of the "Mikey's iHub Admin" GitHub OAuth app (owned by aadomakoapp).
+    // Its secret is the GITHUB_CLIENT_SECRET Worker secret, set by the deploy
+    // workflow from the CMS_GITHUB_CLIENT_SECRET repo secret.
+    "GITHUB_CLIENT_ID": "Ov23lizu5C3LBK9PLq1m",
+    "ALLOWED_DOMAINS": "mikeysihub.com,www.mikeysihub.com"
   },
   "routes": [
     { "pattern": "mikeysihub.com", "custom_domain": true },

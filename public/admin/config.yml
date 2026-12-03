@@ -1,0 +1,72 @@
+# Settings for the admin page at mikeysihub.com/admin/ (Sveltia CMS).
+# Every save is a commit to `main`, so it goes through the same content check
+# and auto-publish as an edit made on github.com.
+
+app_title: Mikey's iHub Admin
+logo:
+  src: /logo-mark.png
+site_url: https://mikeysihub.com
+
+backend:
+  name: github
+  repo: aadomakoapp/mikeys-ihub
+  branch: main
+  # Sign-in runs on the site's own Cloudflare Worker (worker/index.js).
+  base_url: https://mikeysihub.com
+  auth_endpoint: oauth/auth
+  # The repo is public, so the sign-in only needs access to public repos.
+  auth_scope: public_repo
+
+# Uploaded photos land in public/images and are saved in the content file as
+# /images/<name>. Phone photos are shrunk to at most 1200px and converted to
+# WebP before upload, so the site stays fast on mobile data.
+media_folder: public/images
+public_folder: /images
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 1200
+          height: 1200
+
+collections:
+  - name: inventory
+    label: Products
+    files:
+      - name: inventory
+        label: Products in store
+        file: content/inventory.json
+        format: json
+        fields:
+          # Instructions for anyone editing the file by hand; kept as-is.
+          - { name: HOW_TO_EDIT, widget: hidden }
+          - name: products
+            label: Products
+            label_singular: Product
+            widget: list
+            add_to_top: true
+            collapsed: true
+            summary: "{{fields.name}} · {{fields.condition}}"
+            thumbnail: image
+            hint: New products go at the top of the list and show first on the website. Use the ↑ ↓ arrows to change the order.
+            fields:
+              - { name: name, label: Name, widget: string, hint: "e.g. iPhone 15 Pro Max" }
+              - { name: color, label: Colour, widget: string, hint: "e.g. Natural Titanium" }
+              - name: storage
+                label: Storage options
+                label_singular: Storage size
+                widget: list
+                hint: Tap “Add Storage size” once for each size, e.g. 128GB, 256GB
+              - name: condition
+                label: Condition
+                widget: select
+                options: ["Brand New", "UK Used"]
+                default: Brand New
+              - name: image
+                label: Photo
+                widget: image
+                hint: Square photos on a plain background look best.

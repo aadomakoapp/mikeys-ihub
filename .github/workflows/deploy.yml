@@ -50,12 +50,18 @@ jobs:
         env:
           CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CMS_SECRET: ${{ secrets.CMS_GITHUB_CLIENT_SECRET }}
         run: |
           if [ -n "$CF_TOKEN" ] && [ -n "$CF_ACCOUNT" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
             echo "::warning::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set — skipping the mikeysihub.com deploy. See HOW-TO-UPDATE.md."
+          fi
+          if [ -n "$CMS_SECRET" ]; then
+            echo "cms=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::CMS_GITHUB_CLIENT_SECRET not set — the site deploys, but signing in at mikeysihub.com/admin/ won't work."
           fi
 
       - name: Checkout
@@ -89,6 +95,16 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4.114.0"
           command: deploy
+
+      # Secret half of the admin page's GitHub sign-in. Re-sent on every deploy
+      # so that rotating it is just: update the repo secret, push.
+      - name: Set admin sign-in secret
+        if: steps.check.outputs.ready == 'true' && steps.check.outputs.cms == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CMS_SECRET: ${{ secrets.CMS_GITHUB_CLIENT_SECRET }}
+        run: printf '%s' "$CMS_SECRET" | npx --yes wrangler@4.114.0 secret put GITHUB_CLIENT_SECRET
 
   # ------------------------------------------------- GitHub Pages (mirror)
   pages:
@@ -128,7 +144,10 @@ jobs:
           VITE_POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
 
       - name: Add SPA fallback page
-        run: cp dist/index.html dist/404.html
+        run: |
+          cp dist/index.html dist/404.html
+          # The admin page only signs in on mikeysihub.com, so leave it off the mirror.
+          rm -rf dist/admin
 
       - name: Enable and configure GitHub Pages
         uses: actions/configure-pages@v5

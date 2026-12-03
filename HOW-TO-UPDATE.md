@@ -13,10 +13,33 @@ to watch it happen and what to do on the rare occasion it doesn't.
 
 | I want to change… | Edit this |
 |---|---|
-| Products, storage options, product photos | [`content/inventory.json`](content/inventory.json) |
+| Products, storage options, product photos | **mikeysihub.com/admin** (see below), or [`content/inventory.json`](content/inventory.json) |
 | Phone numbers, WhatsApp, email, address, opening hours, social media links | [`content/store-info.json`](content/store-info.json) |
 | Headline, front-page picture carousel, categories, customer reviews, ratings | [`content/site-text.json`](content/site-text.json) |
 | Photos (upload new ones here) | [`public/images/`](public/images) folder |
+
+---
+
+## ⭐ Easiest: add or change products at mikeysihub.com/admin
+
+For **products and product photos**, you don't need to touch any files. Use the
+admin page. It works on your phone.
+
+1. Open **https://mikeysihub.com/admin/** (bookmark it, or add it to your home screen).
+2. Tap **Sign In with GitHub** and allow access. This happens only the first time on each phone.
+3. Tap **Products** → **Products in store**.
+4. Tap **Add Product**. A new empty product appears at the top of the list.
+5. Fill in the **Name**, **Colour** and **Condition**. Tap **Add Storage size** once for each size.
+6. Under **Photo**, tap **Browse** to take a photo or pick one from your gallery.
+   It is resized automatically, so big phone photos are fine.
+7. Tap **Save** at the top. About **2 minutes** later it's on mikeysihub.com.
+
+- **Change a product:** tap it in the list, change it, then **Save**.
+- **Remove a product:** tap the **✕** on it, then **Save**.
+- **Change the order:** use the **↑ ↓** arrows. Products at the top show first on the website.
+
+Everything else (phone numbers, opening hours, reviews, front-page pictures)
+is still edited the GitHub way below.
 
 ---
 
