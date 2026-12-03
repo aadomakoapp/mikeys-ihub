@@ -73,7 +73,7 @@ export const Featured = ({ query, onQueryChange }: FeaturedProps) => {
             {shown.map((p) => (
               <article
                 key={p.name}
-                className="group bg-background rounded-xl border border-border overflow-hidden hover:shadow-card-hover hover:border-primary/40 transition-all flex flex-col"
+                className="group relative bg-background rounded-xl border border-border overflow-hidden hover:shadow-card-hover hover:border-primary/40 transition-all flex flex-col"
               >
                 <div className="relative aspect-square surface-2 flex items-center justify-center overflow-hidden">
                   <span
@@ -116,6 +116,9 @@ export const Featured = ({ query, onQueryChange }: FeaturedProps) => {
                         href={whatsappLink(`${store.whatsappOrderPrefix}${p.name}`)}
                         target="_blank"
                         rel="noopener noreferrer"
+                        // Stretch the tap area over the whole card, so tapping the
+                        // photo or name orders too (the card has `relative`).
+                        className="after:absolute after:inset-0 after:content-['']"
                       >
                         <MessageCircle className="h-3.5 w-3.5" />
                         Order
