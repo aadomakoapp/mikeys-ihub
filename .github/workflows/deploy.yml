@@ -110,9 +110,6 @@ jobs:
   pages:
     needs: test
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -159,6 +156,16 @@ jobs:
         with:
           path: './dist'
 
+  # Separate job, as in GitHub's own Pages template: deploying in the same job
+  # as the upload sometimes ran before GitHub had registered the upload
+  # ("No artifacts named github-pages were found") and turned the run red.
+  pages-deploy:
+    needs: pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
