@@ -31,6 +31,11 @@ npm run deploy     # manual publish to Cloudflare (CI does this on push)
   contain no hardcoded store data.
 - Product images resolve through `imageUrl()`: a bare file name maps to
   `public/images/<name>`, a full `https://` URL is used as-is.
+- Analytics: PostHog (project 767595, US Cloud) via `src/lib/analytics.ts` —
+  page views plus a `contact_clicked` event on every WhatsApp/phone tap, with
+  the product name when it's a "buy" button. It only runs when
+  `VITE_POSTHOG_KEY` is set at build time: CI reads it from the `POSTHOG_KEY`
+  repo variable; locally, put it in `.env.local` (git-ignored).
 - Deployment: pushing to `main` runs `.github/workflows/deploy.yml` — a shared
   `test` gate, then two parallel jobs that build with the right `BASE_PATH` and
   publish to Cloudflare Workers (`mikeysihub.com`, root path) and GitHub Pages
