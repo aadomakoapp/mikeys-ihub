@@ -1,5 +1,5 @@
 {
-  "HOW_TO_EDIT": "This file is the product list shown on the website. Copy an existing product block to add a new one, edit names freely, and delete a block to remove a product. Prices are NOT shown on the website — customers tap Order and ask on WhatsApp. 'image' can be a photo file name uploaded to the public/images folder (e.g. my-phone.jpg) OR a full internet link starting with https://. Full instructions: see HOW-TO-UPDATE.md in the main folder.",
+  "HOW_TO_EDIT": "Easier: add and edit products at https://mikeysihub.com/admin/ instead of this file. This file is the product list shown on the website. Copy an existing product block to add a new one, edit names freely, and delete a block to remove a product. Prices are NOT shown on the website — customers tap Order and ask on WhatsApp. 'image' can be a photo file name uploaded to the public/images folder (e.g. my-phone.jpg) OR a full internet link starting with https://. Full instructions: see HOW-TO-UPDATE.md in the main folder.",
   "products": [
     {
       "name": "iPhone 17 Pro Max",
